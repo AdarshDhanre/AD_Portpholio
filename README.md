@@ -83,7 +83,7 @@ AD_Portpholio/
 ├── certificates.html          # Certificates & credentials gallery
 ├── resume.html                # Embedded PDF resume viewer
 │
-├── Adarsh_Dhanre_Resume.pdf   # Downloadable resume (PDF)
+├── Adarsh_Dhanre_Resume_2026.pdf # Downloadable resume (PDF)
 ├── robots.txt                 # Search engine crawl directives
 ├── sitemap.xml                # XML sitemap for SEO
 ├── README.md                  # This file
