@@ -103,16 +103,19 @@ AD_Portpholio/
     │   ├── Certificate_2.pdf
     │   ├── Completion_Certificate_1.pdf
     │   └── Completion_Certificate_2.pdf
-    └── images/
-        ├── adarsh_profile.jpg         # Profile photo
-        ├── certificates/              # Certificate preview images
-        │   ├── internship_certificate.png
-        │   └── internship_offer_letter.png
-        └── projects/                  # Project screenshots
-            ├── img1.png
-            ├── img2.png
-            ├── img3.png
-            └── img4.png
+    ├── images/
+    │   ├── adarsh_profile.jpg         # Profile photo
+    │   ├── intro_poster.jpg           # First-frame poster for intro video
+    │   ├── certificates/              # Certificate preview images
+    │   │   ├── internship_certificate.png
+    │   │   └── internship_offer_letter.png
+    │   └── projects/                  # Project screenshots
+    │       ├── img1.png
+    │       ├── img2.png
+    │       ├── img3.png
+    │       └── img4.png
+    └── video/
+        └── adarsh_intro.mp4           # Hero intro video (plays once, fades to photo)
 ```
 
 ---

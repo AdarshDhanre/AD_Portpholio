@@ -77,8 +77,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261105.1">
-  <script src="assets/js/script.js?v=20261105.1" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218.1">
+  <script src="assets/js/script.js?v=20261218.1" defer></script>
 </head>
 <body data-page="home">
 
@@ -140,7 +140,60 @@
           </div>
         </div>
         <div class="hero-media">
-          <img src="assets/images/adarsh_profile.jpg" alt="Portrait of Adarsh Prashant Dhanre" class="profile-image">
+          <div class="hero-media-frame" id="hero-media-frame">
+            <img
+              src="assets/images/adarsh_profile.jpg"
+              alt="Portrait of Adarsh Prashant Dhanre"
+              class="hero-photo"
+              width="768"
+              height="1024">
+            <video
+              id="hero-intro-video"
+              class="hero-video"
+              autoplay
+              muted
+              playsinline
+              preload="auto"
+              poster="assets/images/intro_poster.jpg"
+              aria-label="Intro video of Adarsh Prashant Dhanre">
+              <source src="assets/video/adarsh_intro.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-progress" aria-hidden="true">
+              <span class="hero-video-progress-bar" id="hero-video-progress-bar"></span>
+            </div>
+            <button
+              type="button"
+              class="hero-media-btn hero-mute-btn"
+              id="hero-mute-btn"
+              aria-label="Unmute intro video"
+              aria-pressed="false"
+              title="Unmute intro video">
+              <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="icon-unmuted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="hero-media-btn hero-replay-btn"
+              id="hero-replay-btn"
+              aria-label="Replay intro video"
+              aria-hidden="true"
+              tabindex="-1"
+              title="Replay intro video">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Replay</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

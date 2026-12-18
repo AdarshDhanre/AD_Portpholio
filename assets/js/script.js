@@ -238,6 +238,112 @@ function initContactForm() {
   });
 }
 
+/**
+ * Manages hero intro video playback, audio toggle, replay, and smooth reveal of the profile photo.
+ */
+function initHeroMedia() {
+  const frame = document.getElementById('hero-media-frame');
+  const video = document.getElementById('hero-intro-video');
+  const muteBtn = document.getElementById('hero-mute-btn');
+  const replayBtn = document.getElementById('hero-replay-btn');
+  const progressBar = document.getElementById('hero-video-progress-bar');
+  if (!frame || !video || !muteBtn || !replayBtn) return;
+
+  let isShowingPhoto = false;
+
+  function updateMuteUI() {
+    const isUnmuted = !video.muted;
+    const label = isUnmuted ? 'Mute intro video' : 'Unmute intro video';
+    muteBtn.classList.toggle('is-unmuted', isUnmuted);
+    muteBtn.setAttribute('aria-pressed', String(isUnmuted));
+    muteBtn.setAttribute('aria-label', label);
+    muteBtn.setAttribute('title', label);
+  }
+
+  function showPhoto() {
+    if (isShowingPhoto) return;
+    isShowingPhoto = true;
+    frame.classList.add('is-photo');
+    muteBtn.setAttribute('aria-hidden', 'true');
+    muteBtn.tabIndex = -1;
+    replayBtn.setAttribute('aria-hidden', 'false');
+    replayBtn.tabIndex = 0;
+  }
+
+  function showVideo() {
+    isShowingPhoto = false;
+    frame.classList.remove('is-photo');
+    muteBtn.setAttribute('aria-hidden', 'false');
+    muteBtn.tabIndex = 0;
+    replayBtn.setAttribute('aria-hidden', 'true');
+    replayBtn.tabIndex = -1;
+  }
+
+  function resetProgress() {
+    if (!progressBar) return;
+    progressBar.style.transition = 'none';
+    progressBar.style.transform = 'scaleX(0)';
+    void progressBar.offsetWidth;
+    progressBar.style.transition = '';
+  }
+
+  function updateProgress() {
+    if (!progressBar || !Number.isFinite(video.duration) || video.duration <= 0) return;
+    const ratio = Math.min(1, Math.max(0, video.currentTime / video.duration));
+    progressBar.style.transform = `scaleX(${ratio})`;
+  }
+
+  video.muted = true;
+  updateMuteUI();
+  showVideo();
+
+  video.addEventListener('timeupdate', updateProgress);
+
+  video.addEventListener('ended', () => {
+    if (progressBar) progressBar.style.transform = 'scaleX(1)';
+    showPhoto();
+  });
+
+  video.addEventListener('error', showPhoto);
+
+  const source = video.querySelector('source');
+  if (source) {
+    source.addEventListener('error', showPhoto);
+  }
+
+  muteBtn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    updateMuteUI();
+    if (!video.muted && video.paused && !isShowingPhoto) {
+      video.play().catch(() => {});
+    }
+  });
+
+  replayBtn.addEventListener('click', () => {
+    showVideo();
+    resetProgress();
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(showPhoto);
+    }
+  });
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || video.error || video.ended) {
+    video.pause();
+    showPhoto();
+    return;
+  }
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(showPhoto);
+  }
+}
+
 // Global Lifecycle Initialization
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -247,4 +353,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initReveal();
   initContactForm();
+  initHeroMedia();
 });
