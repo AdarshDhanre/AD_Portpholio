@@ -587,6 +587,39 @@ html.light .site-header.scrolled {
   outline-offset: 2px;
 }
 
+.hero-media-frame.is-audio-blocked .hero-video {
+  cursor: pointer;
+}
+
+.hero-sound-btn {
+  right: 14px;
+  padding: 0.56rem 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.hero-media-frame.is-audio-blocked:not(.is-photo) .hero-sound-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  animation: heroSoundPulse 2s ease-in-out infinite;
+}
+
+.hero-media-frame.is-audio-blocked:not(.is-photo) .hero-sound-btn:hover {
+  transform: translateY(-1px);
+  animation: none;
+}
+
+@keyframes heroSoundPulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(126, 167, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 7px rgba(126, 167, 255, 0);
+  }
+}
+
 .hero-replay-btn {
   left: 14px;
   padding: 0.56rem 0.85rem;
@@ -613,6 +646,10 @@ html.light .site-header.scrolled {
   .hero-media-btn,
   .hero-media-frame {
     transition: none;
+  }
+
+  .hero-media-frame.is-audio-blocked:not(.is-photo) .hero-sound-btn {
+    animation: none;
   }
 }
 

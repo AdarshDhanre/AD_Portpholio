@@ -239,43 +239,86 @@ function initContactForm() {
 }
 
 /**
- * Manages hero intro video autoplay (with sound when allowed), replay, and smooth reveal of the profile photo.
+ * Manages hero intro video autoplay (with sound when allowed, falling back to a
+ * one-time "Tap for sound" cue when blocked by browser policy), replay, and smooth reveal of the profile photo.
  */
 function initHeroMedia() {
   const frame = document.getElementById('hero-media-frame');
   const video = document.getElementById('hero-intro-video');
+  const soundBtn = document.getElementById('hero-sound-btn');
   const replayBtn = document.getElementById('hero-replay-btn');
   const progressBar = document.getElementById('hero-video-progress-bar');
   if (!frame || !video || !replayBtn) return;
 
   let isShowingPhoto = false;
+  let isAudioBlocked = false;
   let unlockBound = false;
 
-  function unlockAudio() {
+  function setSoundBtnVisible(visible) {
+    if (!soundBtn) return;
+    soundBtn.setAttribute('aria-hidden', String(!visible));
+    soundBtn.tabIndex = visible ? 0 : -1;
+  }
+
+  function showAudioBlocked() {
+    if (isShowingPhoto) return;
+    isAudioBlocked = true;
+    frame.classList.add('is-audio-blocked');
+    setSoundBtnVisible(true);
+    addUnlockListeners();
+  }
+
+  function hideAudioBlocked() {
+    isAudioBlocked = false;
+    frame.classList.remove('is-audio-blocked');
+    setSoundBtnVisible(false);
     removeUnlockListeners();
+  }
+
+  function unlockAudio(restartFromStart) {
+    if (!isAudioBlocked && !video.muted) return;
+    hideAudioBlocked();
     if (isShowingPhoto || video.ended) return;
+
     video.muted = false;
-    if (video.paused) {
-      video.play().catch(() => {});
+    video.volume = 1;
+
+    if (restartFromStart) {
+      resetProgress();
+      video.currentTime = 0;
     }
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  }
+
+  function handleDocUnlock(event) {
+    if (event && event.target instanceof Node && frame.contains(event.target)) {
+      return;
+    }
+    unlockAudio(false);
   }
 
   function addUnlockListeners() {
     if (unlockBound) return;
     unlockBound = true;
-    document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
-    document.addEventListener('keydown', unlockAudio, { capture: true });
+    document.addEventListener('click', handleDocUnlock, { capture: true });
+    document.addEventListener('touchend', handleDocUnlock, { capture: true, passive: true });
+    document.addEventListener('keydown', handleDocUnlock, { capture: true });
   }
 
   function removeUnlockListeners() {
     if (!unlockBound) return;
     unlockBound = false;
-    document.removeEventListener('pointerdown', unlockAudio, { capture: true });
-    document.removeEventListener('keydown', unlockAudio, { capture: true });
+    document.removeEventListener('click', handleDocUnlock, { capture: true });
+    document.removeEventListener('touchend', handleDocUnlock, { capture: true });
+    document.removeEventListener('keydown', handleDocUnlock, { capture: true });
   }
 
   function showPhoto() {
-    removeUnlockListeners();
+    hideAudioBlocked();
     if (isShowingPhoto) return;
     isShowingPhoto = true;
     frame.classList.add('is-photo');
@@ -306,6 +349,7 @@ function initHeroMedia() {
 
   function startPlayback() {
     video.muted = false;
+    video.volume = 1;
     const playPromise = video.play();
     if (!playPromise || typeof playPromise.catch !== 'function') return;
 
@@ -314,18 +358,19 @@ function initHeroMedia() {
         showPhoto();
         return;
       }
-      // Browser blocked unmuted autoplay; start muted and unmute on first user interaction.
+      // Browser blocked unmuted autoplay; play muted and prompt visitor to tap for sound.
       video.muted = true;
       const mutedPromise = video.play();
       if (mutedPromise && typeof mutedPromise.then === 'function') {
-        mutedPromise.then(addUnlockListeners).catch(showPhoto);
+        mutedPromise.then(showAudioBlocked).catch(showPhoto);
       } else {
-        addUnlockListeners();
+        showAudioBlocked();
       }
     });
   }
 
   showVideo();
+  setSoundBtnVisible(false);
 
   video.addEventListener('timeupdate', updateProgress);
 
@@ -341,11 +386,26 @@ function initHeroMedia() {
     source.addEventListener('error', showPhoto);
   }
 
-  replayBtn.addEventListener('click', () => {
-    removeUnlockListeners();
+  if (soundBtn) {
+    soundBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      unlockAudio(true);
+    });
+  }
+
+  video.addEventListener('click', (event) => {
+    if (!isAudioBlocked || isShowingPhoto) return;
+    event.stopPropagation();
+    unlockAudio(true);
+  });
+
+  replayBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    hideAudioBlocked();
     showVideo();
     resetProgress();
     video.muted = false;
+    video.volume = 1;
     video.currentTime = 0;
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
