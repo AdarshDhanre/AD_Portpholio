@@ -239,33 +239,46 @@ function initContactForm() {
 }
 
 /**
- * Manages hero intro video playback, audio toggle, replay, and smooth reveal of the profile photo.
+ * Manages hero intro video autoplay (with sound when allowed), replay, and smooth reveal of the profile photo.
  */
 function initHeroMedia() {
   const frame = document.getElementById('hero-media-frame');
   const video = document.getElementById('hero-intro-video');
-  const muteBtn = document.getElementById('hero-mute-btn');
   const replayBtn = document.getElementById('hero-replay-btn');
   const progressBar = document.getElementById('hero-video-progress-bar');
-  if (!frame || !video || !muteBtn || !replayBtn) return;
+  if (!frame || !video || !replayBtn) return;
 
   let isShowingPhoto = false;
+  let unlockBound = false;
 
-  function updateMuteUI() {
-    const isUnmuted = !video.muted;
-    const label = isUnmuted ? 'Mute intro video' : 'Unmute intro video';
-    muteBtn.classList.toggle('is-unmuted', isUnmuted);
-    muteBtn.setAttribute('aria-pressed', String(isUnmuted));
-    muteBtn.setAttribute('aria-label', label);
-    muteBtn.setAttribute('title', label);
+  function unlockAudio() {
+    removeUnlockListeners();
+    if (isShowingPhoto || video.ended) return;
+    video.muted = false;
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  }
+
+  function addUnlockListeners() {
+    if (unlockBound) return;
+    unlockBound = true;
+    document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+    document.addEventListener('keydown', unlockAudio, { capture: true });
+  }
+
+  function removeUnlockListeners() {
+    if (!unlockBound) return;
+    unlockBound = false;
+    document.removeEventListener('pointerdown', unlockAudio, { capture: true });
+    document.removeEventListener('keydown', unlockAudio, { capture: true });
   }
 
   function showPhoto() {
+    removeUnlockListeners();
     if (isShowingPhoto) return;
     isShowingPhoto = true;
     frame.classList.add('is-photo');
-    muteBtn.setAttribute('aria-hidden', 'true');
-    muteBtn.tabIndex = -1;
     replayBtn.setAttribute('aria-hidden', 'false');
     replayBtn.tabIndex = 0;
   }
@@ -273,8 +286,6 @@ function initHeroMedia() {
   function showVideo() {
     isShowingPhoto = false;
     frame.classList.remove('is-photo');
-    muteBtn.setAttribute('aria-hidden', 'false');
-    muteBtn.tabIndex = 0;
     replayBtn.setAttribute('aria-hidden', 'true');
     replayBtn.tabIndex = -1;
   }
@@ -293,8 +304,27 @@ function initHeroMedia() {
     progressBar.style.transform = `scaleX(${ratio})`;
   }
 
-  video.muted = true;
-  updateMuteUI();
+  function startPlayback() {
+    video.muted = false;
+    const playPromise = video.play();
+    if (!playPromise || typeof playPromise.catch !== 'function') return;
+
+    playPromise.catch(() => {
+      if (video.error || isShowingPhoto) {
+        showPhoto();
+        return;
+      }
+      // Browser blocked unmuted autoplay; start muted and unmute on first user interaction.
+      video.muted = true;
+      const mutedPromise = video.play();
+      if (mutedPromise && typeof mutedPromise.then === 'function') {
+        mutedPromise.then(addUnlockListeners).catch(showPhoto);
+      } else {
+        addUnlockListeners();
+      }
+    });
+  }
+
   showVideo();
 
   video.addEventListener('timeupdate', updateProgress);
@@ -311,17 +341,11 @@ function initHeroMedia() {
     source.addEventListener('error', showPhoto);
   }
 
-  muteBtn.addEventListener('click', () => {
-    video.muted = !video.muted;
-    updateMuteUI();
-    if (!video.muted && video.paused && !isShowingPhoto) {
-      video.play().catch(() => {});
-    }
-  });
-
   replayBtn.addEventListener('click', () => {
+    removeUnlockListeners();
     showVideo();
     resetProgress();
+    video.muted = false;
     video.currentTime = 0;
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
@@ -338,10 +362,7 @@ function initHeroMedia() {
     return;
   }
 
-  const playPromise = video.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(showPhoto);
-  }
+  startPlayback();
 }
 
 // Global Lifecycle Initialization
