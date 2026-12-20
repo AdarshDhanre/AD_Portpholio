@@ -720,6 +720,67 @@ html.light .site-header.scrolled {
   font-size: 0.9rem;
 }
 
+/* Achievements & Milestones Cards */
+.achievements-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.achievement-card {
+  background: linear-gradient(165deg, var(--surface) 0%, var(--surface-soft) 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 70%, transparent) 50%, transparent 100%);
+  opacity: 0.9;
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.achievement-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0.45rem;
+  color: var(--text);
+}
+
+.achievement-org {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.achievement-summary {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
 /* Certificate & Offer Letter Verification Cards */
 .cert-card {
   background: linear-gradient(165deg, var(--surface) 0%, var(--surface-soft) 100%);
@@ -1275,6 +1336,10 @@ html.light .site-header.scrolled {
     grid-template-columns: 1fr;
   }
 
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
   .certificates-grid {
     grid-template-columns: 1fr;
   }
@@ -1303,6 +1368,7 @@ html.light .site-header.scrolled {
 
   .skill-card-strong:hover,
   .proof-card:hover,
+  .achievement-card:hover,
   .case-card:hover,
   .certificate-card:hover,
   .contact-link-item:hover {
