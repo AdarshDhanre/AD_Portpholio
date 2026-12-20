@@ -720,6 +720,10 @@ html.light .site-header.scrolled {
   font-size: 0.9rem;
 }
 
+.experience-meta {
+  text-align: right;
+}
+
 /* Achievements & Milestones Cards */
 .achievements-grid {
   margin-top: 1.5rem;
@@ -1284,7 +1288,7 @@ html.light .site-header.scrolled {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .nav-container {
     grid-template-columns: 1fr auto auto;
   }
@@ -1334,6 +1338,10 @@ html.light .site-header.scrolled {
 
   .proof-grid {
     grid-template-columns: 1fr;
+  }
+
+  .experience-meta {
+    text-align: left;
   }
 
   .achievements-grid {

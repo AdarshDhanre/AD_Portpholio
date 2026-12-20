@@ -122,6 +122,7 @@ function initActiveLinks() {
 
     let current = items[0];
     let bestDistance = Number.POSITIVE_INFINITY;
+    let foundProbe = false;
 
     if (isNearBottom) {
       current = items[items.length - 1];
@@ -129,12 +130,18 @@ function initActiveLinks() {
       items.forEach((item) => {
         const rect = item.section.getBoundingClientRect();
         const containsProbe = rect.top <= probeY && rect.bottom > probeY;
-        if (containsProbe) current = item;
+        if (containsProbe) {
+          current = item;
+          foundProbe = true;
+          return;
+        }
 
-        const distance = Math.abs(rect.top - headerHeight);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          if (!containsProbe) current = item;
+        if (!foundProbe) {
+          const distance = Math.abs(rect.top - headerHeight);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            current = item;
+          }
         }
       });
     }
