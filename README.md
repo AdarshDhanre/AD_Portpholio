@@ -9,7 +9,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AdarshDhanre)
 [![Email](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:adarshdhanre70@gmail.com)
 
-**Transforming complex raw data into strategic business insights through predictive modeling, automation, and AI/ML workflows.**
+**I turn raw data into useful insights using machine learning, automation, and AI.**
 
 </div>
 
@@ -17,13 +17,13 @@
 
 ## 📌 Overview
 
-Personal portfolio website showcasing projects in **Data Analytics, Machine Learning, and Full-Stack AI solutions**, alongside academic milestones, verified credentials, work experience, and downloadable resume.
+My personal portfolio website. It shows my **Data Analytics, Machine Learning, and Full-Stack AI projects**, along with my grades, certificates, internship experience, and resume.
 
 | | |
 | :--- | :--- |
 | 🎓 **Education** | B.Tech in Artificial Intelligence — **GHRCEMN, Nagpur** (CGPA: **9.30+**) |
 | 💼 **Experience** | Data Analytics Intern — **Edunet Foundation** (AICTE & VOIS for Tech) |
-| 🎯 **Focus** | Predictive Modeling · NLP · LLM Workflows · Database Architecture · Business Analytics |
+| 🎯 **Focus** | Predictive modeling · NLP · LLM workflows · Databases · Business analytics |
 
 ---
 
@@ -55,9 +55,9 @@ Personal portfolio website showcasing projects in **Data Analytics, Machine Lear
 **Data Analytics Intern** — Edunet Foundation *(AICTE & Vodafone Idea Foundation / VOIS for Tech)*
 `📅 Aug 2026 – Sept 2026` · `ID: INTERNSHIP_17830691666a4779eecfe8a`
 
-- Analyzed real-world datasets across **Agriculture, HR Attrition, and Business Operations**
-- Built automated dashboards and qualitative reports using LLM-assisted analysis
-- Completed rigorous technical training through the VOIS for Tech LMS platform
+- Analyzed real-world datasets from **Agriculture, HR Attrition, and Business Operations**
+- Built automated dashboards and reports using LLM-assisted analysis
+- Completed technical training on the VOIS for Tech LMS platform
 
 ---
 
@@ -149,7 +149,7 @@ code . && # Use "Go Live" button
 
 ## 📬 Contact
 
-Open to **full-time roles, internships, and project collaborations** in Data Analytics, Machine Learning, and AI Engineering.
+I'm open to **full-time roles, internships, and project collaborations** in Data Analytics, Machine Learning, and AI Engineering.
 
 | Channel | Link |
 | :--- | :--- |
@@ -160,5 +160,5 @@ Open to **full-time roles, internships, and project collaborations** in Data Ana
 ---
 
 <div align="center">
-  <sub>Designed & Developed with ❤️ by <b>Adarsh Prashant Dhanre</b> © 2026. All rights reserved.</sub>
+  <sub>Designed and built by <b>Adarsh Prashant Dhanre</b> © 2026. All rights reserved.</sub>
 </div>
