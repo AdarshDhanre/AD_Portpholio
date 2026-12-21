@@ -749,7 +749,7 @@ html.light .site-header.scrolled {
 .achievements-grid {
   margin-top: 1.5rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -1392,6 +1392,10 @@ html.light .site-header.scrolled {
   }
 
   .proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievements-grid {
     grid-template-columns: 1fr;
   }
 
