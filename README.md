@@ -94,7 +94,7 @@ AD_Portpholio/
     │   └── style.css          # Global styles, themes, responsive design
     ├── js/
     │   └── script.js          # Theme toggle, navigation, scroll, animations
-    ├── docs/                  # Certificate PDFs (12 files)
+    ├── docs/                  # Certificate & research paper PDFs (13 files)
     │   ├── Edunet_AICTE_Internship_Certificate.pdf
     │   ├── Edunet_AICTE_Internship_Offer_Letter.pdf
     │   ├── IBM_SkillsBuild_Chatbot_Certificate.pdf
@@ -103,6 +103,7 @@ AD_Portpholio/
     │   ├── SIH_2026_Certificate.pdf
     │   ├── Code_Battle_1_0_Hackathon_Certificate.pdf
     │   ├── Frame_Of_Mind_IEI_Certificate.pdf
+    │   ├── Student_Fee_Defaulter_System_Research_Paper.pdf
     │   ├── Certificate_1.pdf
     │   ├── Certificate_2.pdf
     │   ├── Completion_Certificate_1.pdf
@@ -117,6 +118,8 @@ AD_Portpholio/
     │   │   ├── sih_2026_certificate.jpg
     │   │   ├── code_battle_1_0_certificate.jpg
     │   │   └── frame_of_mind_iei_certificate.jpg
+    │   ├── research/                  # Research paper preview image
+    │   │   └── student_fee_defaulter_paper.jpg
     │   └── projects/                  # Project screenshots
     │       ├── img1.png
     │       ├── img2.png
