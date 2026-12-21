@@ -21,7 +21,7 @@ My personal portfolio website. It shows my **Data Analytics, Machine Learning, a
 
 | | |
 | :--- | :--- |
-| 🎓 **Education** | B.Tech in Artificial Intelligence — **GHRCEMN, Nagpur** (CGPA: **9.30+**) |
+| 🎓 **Education** | B.Tech in Artificial Intelligence — **GHRCEMN, Nagpur** (CGPA: **9.26**, Sem 1–5) |
 | 💼 **Experience** | Data Analytics Intern — **Edunet Foundation** (AICTE & VOIS for Tech) |
 | 🎯 **Focus** | Predictive modeling · NLP · LLM workflows · Databases · Business analytics |
 
