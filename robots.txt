@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adarshdhanre.github.io/AD_Portpholio/sitemap.xml
+Sitemap: https://adarshdhanre.github.io/AD_Portfolio/sitemap.xml

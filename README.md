@@ -4,7 +4,7 @@
 
 ### Data Analyst | AI & Machine Learning Developer
 
-[![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-3F7BFF?style=for-the-badge&logoColor=white)](https://adarshdhanre.github.io/AD_Portpholio/)
+[![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-3F7BFF?style=for-the-badge&logoColor=white)](https://adarshdhanre.github.io/AD_Portfolio/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adarsh-dhanre-11b23129b)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AdarshDhanre)
 [![Email](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:adarshdhanre70@gmail.com)
@@ -70,14 +70,14 @@ My personal portfolio website. It shows my **Data Analytics, Machine Learning, a
 | **IBM SkillsBuild** | Build Your Own Chatbot |
 | **Deloitte Australia (Forage)** | Data Analytics & Visualization |
 
-> 📄 All certificates viewable on the [Certificates Page](https://adarshdhanre.github.io/AD_Portpholio/certificates.html)
+> 📄 All certificates viewable on the [Certificates Page](https://adarshdhanre.github.io/AD_Portfolio/certificates.html)
 
 ---
 
 ## 📁 Project Structure
 
 ```
-AD_Portpholio/
+AD_Portfolio/
 │
 ├── index.html                 # Homepage — Hero, About, Experience, Skills, Contact
 ├── projects.html              # Projects showcase page
@@ -137,10 +137,10 @@ AD_Portpholio/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/AdarshDhanre/AD_Portpholio.git
+git clone https://github.com/AdarshDhanre/AD_Portfolio.git
 
 # 2. Navigate to project
-cd AD_Portpholio
+cd AD_Portfolio
 
 # 3. Open in browser (choose one)
 #    Option A: Direct open
