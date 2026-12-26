@@ -35,6 +35,7 @@ My personal portfolio website. It shows my **Data Analytics, Machine Learning, a
 | 2 | **Student Performance Analytics** — Interactive dashboard with CGPA prediction, attendance metrics, risk analysis | `Python` `Streamlit` `Pandas` `Scikit-learn` `MySQL` | [Live App](https://student-performance-app-lhawxgwaxup5mnftesfg6a.streamlit.app/) |
 | 3 | **SMS Spam Detection** — NLP classifier trained on 5,000+ messages with TF-IDF feature extraction | `Python` `NLP` `TF-IDF` `Scikit-learn` `Streamlit` | [Live App](https://spam-detection-app-macbrdmbkxp7zzotnq2mio.streamlit.app/) |
 | 4 | **Fake Prescription Detection** — ML model identifying fraudulent medical prescriptions via image analysis | `Python` `TensorFlow` `Keras` `OpenCV` | *In Progress* |
+| 5 | **OTT Customer Churn Analytics** — End-to-end churn pipeline & interactive Power BI dashboard tracking ARPU, lost MRR, CLTV, and risk tiers | `Python` `SQLite` `Pandas` `Excel` `Power BI` | [GitHub](https://github.com/AdarshDhanre/data_churn_customer) |
 
 ---
 
@@ -124,7 +125,8 @@ AD_Portpholio/
     │       ├── img1.png
     │       ├── img2.png
     │       ├── img3.png
-    │       └── img4.png
+    │       ├── img4.png
+    │       └── img5.png
     └── video/
         └── adarsh_intro.mp4           # Hero intro video (plays once, fades to photo)
 ```
